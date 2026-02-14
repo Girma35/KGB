@@ -14,8 +14,24 @@ Open [http://localhost:3000](http://localhost:3000).
 ## Setup
 
 1. Copy `.env.example` to `.env`.
-2. Set `OPENAI_API_KEY` to your OpenAI (or compatible) API key.
-3. Optional: set `OPENAI_API_BASE_URL` for a custom endpoint.
+2. Set your API key and endpoint (see below).
+
+### Using Groq (free)
+
+1. Sign up at [Groq](https://console.groq.com) and create an API key.
+2. In `.env`:
+   ```
+   OPENAI_API_KEY=gsk_your_groq_key_here
+   OPENAI_API_BASE_URL=https://api.groq.com/openai/v1
+   OPENAI_MODEL=llama-3.1-8b-instant
+   ```
+3. Run `npm run dev`. No code changes needed—the app is OpenAI-compatible.
+
+Other Groq models: `llama-3.1-70b-versatile`, `mixtral-8x7b-32768`.
+
+### Using OpenAI
+
+Set `OPENAI_API_KEY` to your OpenAI key. Leave `OPENAI_API_BASE_URL` unset (or `https://api.openai.com/v1`) and optionally set `OPENAI_MODEL=gpt-4o-mini`.
 
 ## Features
 

@@ -12,7 +12,14 @@ export interface ChatCompletionOptions {
   messages: ChatMessage[];
   apiKey: string;
   baseUrl?: string;
+  /** Model name (default: gpt-4o-mini) */
+  model?: string;
+  /** Max tokens to generate (default: 1024) */
+  maxTokens?: number;
 }
+
+const DEFAULT_MODEL = "gpt-4o-mini";
+const DEFAULT_MAX_TOKENS = 1024;
 
 /**
  * Calls an OpenAI-compatible chat completion API.
@@ -22,6 +29,8 @@ export async function getChatCompletion({
   messages,
   apiKey,
   baseUrl = "https://api.openai.com/v1",
+  model = DEFAULT_MODEL,
+  maxTokens = DEFAULT_MAX_TOKENS,
 }: ChatCompletionOptions): Promise<string> {
   const url = `${baseUrl.replace(/\/$/, "")}/chat/completions`;
   const res = await fetch(url, {
@@ -31,9 +40,9 @@ export async function getChatCompletion({
       Authorization: `Bearer ${apiKey}`,
     },
     body: JSON.stringify({
-      model: "gpt-4o-mini",
+      model,
       messages,
-      max_tokens: 1024,
+      max_tokens: Math.min(Math.max(1, maxTokens), 4096),
     }),
   });
 
